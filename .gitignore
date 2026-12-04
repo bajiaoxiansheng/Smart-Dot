@@ -1,0 +1,8 @@
+node_modules/
+.wrangler/
+.vercel/
+.shots/
+.prof*/
+.edgeprof/
+.DS_Store
+Thumbs.db
