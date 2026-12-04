@@ -363,7 +363,7 @@
     root.innerHTML = `
       <div class="phone-stage">
         <div style="margin-bottom:10px;display:flex;gap:12px;align-items:center;font-size:12.5px;">
-          <a href="index.html#/chat/xiaodian" style="color:var(--accent);text-decoration:none;font-weight:600;">${mIcon('arrowLeft', 14)} 返回桌面端完整工作台</a>
+          <a href="/#/chat/xiaodian" style="color:var(--accent);text-decoration:none;font-weight:600;">${mIcon('arrowLeft', 14)} 返回桌面端完整工作台</a>
           <span style="color:var(--meta);">Smart Dot 移动端布局规范：活动会话无常驻底栏遮挡，审批统一收拢至 Bottom Sheet</span>
         </div>
         <div class="phone-frame">

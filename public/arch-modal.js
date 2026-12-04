@@ -340,6 +340,22 @@
       '  .archm-foot-note { display: none; }',
       '  .archm-foot-actions { width: 100%; }',
       '  .archm-foot-actions .archm-btn { flex: 1; }',
+      '  .archm-dialog { min-width: 0; width: 100%; }',
+      '  .archm-head-left { min-width: 0; }',
+      '  .archm-sub { font-size: 12px; }',
+      '  .archm-toolbar { flex-wrap: wrap; row-gap: 8px; }',
+      '  .archm-tabs { max-width: 100%; overflow-x: auto; scrollbar-width: none; }',
+      '  .archm-tabs::-webkit-scrollbar { display: none; }',
+      '  .archm-tab { white-space: nowrap; }',
+      '  .archm-body { min-width: 0; overflow-x: hidden; }',
+      '  .archm-svg-stage { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }',
+      '  .archm-svg-stage::after {',
+      '    content: "← 左右滑动查看完整架构图 →"; display: block; text-align: center;',
+      '    font-size: 11px; color: var(--am-muted); padding: 6px 0 2px;',
+      '  }',
+      '  .archm-svg { min-width: 660px; }',
+      '  .archm-tech-strip { overflow-x: auto; }',
+      '  .archm-callout-body, .archm-kv { overflow-wrap: anywhere; }',
       '}',
     ].join('\n');
     document.head.appendChild(style);
@@ -834,6 +850,7 @@
 
   function autoMount() {
     if (document.getElementById(MODAL_ID)) return;
+    if (window.SMARTDOT_SKIP_AUTO_INTRO) return;
     try {
       if (localStorage.getItem(STORAGE_KEY)) return;
     } catch (e) {}

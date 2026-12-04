@@ -60,7 +60,11 @@ Framework preset 选 `None`，**Build command 留空**，**Build output director
 
 **第 3 步：验证与自定义域**
 
-部署完成后访问 `<项目名>.pages.dev`，确认 `/` 与 `/mobile` 都正常（`/mobile` 会由 `public/_redirects` 与 Worker 双保险重写到 `mobile.html`）。若用自己的域名，在 Pages → Custom domains 里绑定即可。
+部署完成后访问 `<项目名>.pages.dev`，确认 `/` 与 `/mobile` 都正常。`/mobile` 不需要任何重写规则——Cloudflare Pages 会自动把 `mobile.html` 认作 `/mobile` 的规范地址（访问 `/mobile.html` 会被 308 到 `/mobile`）。若用自己的域名，在 Pages → Custom domains 里绑定即可。
+
+> ⚠️ 不要在 `public/_redirects` 里写 `/mobile /mobile.html 200`：Pages 会把 `.html` 目标 308 回 `/mobile`，形成 `ERR_TOO_MANY_REDIRECTS` 死循环。仓库里刻意不放 `_redirects`。
+>
+> Cloudflare Pages 会提示 `wrangler.jsonc` “does not appear to be valid … `pages_build_output_dir`”，这是正常的：Pages 构建不需要 `main`（`src/worker.js` 只在 `wrangler deploy` 走 Workers 时生效），构建输出目录按 Dashboard 里填的 `public` 即可。
 
 也可以用 Wrangler 一条命令直传（不需要 GitHub）：
 

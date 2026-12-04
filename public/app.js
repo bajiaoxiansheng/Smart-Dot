@@ -614,7 +614,7 @@ ${extraContext}
             </div>
             <div class="continuity-right">
               <button class="bar-link" id="open-arch-intro-btn" type="button">${V.icon('layers', 13)} 架构与状态机</button>
-              <a class="bar-link" href="mobile.html#/chat/xiaodian">${V.icon('phone', 13)} 跨设备 / 移动端体验</a>
+              <a class="bar-link" href="/mobile#/chat/xiaodian">${V.icon('phone', 13)} 跨设备 / 移动端体验</a>
               <button class="bar-link" id="toggle-theme-btn">${state.theme === 'dark' ? V.icon('sun', 13) + ' 浅色' : V.icon('moon', 13) + ' 深色'}</button>
               <button class="bar-link" id="reset-demo-btn">${V.icon('refresh', 13)} 重置演示</button>
             </div>
